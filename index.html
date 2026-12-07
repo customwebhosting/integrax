@@ -1,317 +1,303 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INTEGRAX | Technology Expert</title>
-    <style>
-        /* Definice barev a Microsoft akcentů */
-        :root {
-            --ms-red: #f25022;
-            --ms-green: #7fba00;
-            --ms-blue: #00a4ef;
-            --ms-yellow: #ffb900;
-            
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-header: #0f172a;
-            --bg-hero: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --text-hero-p: #94a3b8;
-            --border-card: #e2e8f0;
-            --shadow: rgba(0, 0, 0, 0.05);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INTEGRAX | Technology Expert</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Tmavý režim podle systému */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-body: #0b0f19;
-                --bg-card: #111827;
-                --text-main: #e2e8f0;
-                --text-muted: #9ca3af;
-                --border-card: #1f2937;
-                --shadow: rgba(0, 0, 0, 0.4);
-            }
-            body, main, .services-grid, .card, .card h3, .card p, .card li {
-                color: #e2e8f0 !important;
-            }
-            .card p {
-                color: #9ca3af !important;
-            }
-        }
+    body {
+      background-color: #000000;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            line-height: 1.4;
-            color: var(--text-main);
-            background-color: var(--bg-body);
-        }
+    /* Navigace (Záhlaví - o tón světlejší) */
+    header {
+      background-color: #222226;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid #323238;
+    }
 
-        header {
-            background-color: var(--bg-header);
-            color: #ffffff;
-            padding: 0.75rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 2px solid var(--ms-blue);
-        }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-decoration: none;
+    }
 
-        header .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #ffffff;
-        }
+    nav a {
+      color: #d4d4d8;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-        /* OPRAVENÁ NAVIGACE: Vždy vedle sebe s jasnými rozestupy */
-        nav {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
+    nav a:hover {
+      color: #ffffff;
+    }
 
-        nav a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.2s ease;
-            display: inline-block;
-        }
+    /* Hlavní kontejner */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      flex: 1;
+    }
 
-        nav a:hover {
-            color: var(--ms-blue);
-        }
+    /* Hero sekce */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 72px;
+    }
 
-        /* JASNĚ VIDITELNÝ PŘEPÍNAČ JAZYKA */
-        .lang-switch {
-            font-weight: 700 !important;
-            color: var(--ms-blue) !important; /* Svítivá modrá */
-            border: 1px solid var(--ms-blue);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-        }
-        
-        .lang-switch:hover {
-            background-color: var(--ms-blue);
-            color: #ffffff !important;
-        }
+    .badge {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
 
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem;
-        }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
 
-        .hero {
-            background: var(--bg-hero);
-            color: white;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            border: 1px solid #1e293b;
-        }
+    .hero p {
+      color: #a1a1aa;
+      font-size: 1.05rem;
+    }
 
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
+    /* Sekce specializace */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #f4f4f5;
+    }
 
-        .hero p {
-            font-size: 1rem;
-            color: var(--text-hero-p);
-            max-width: 700px;
-            margin: 0 auto;
-        }
+    /* Mřížka 2x3 (2 sloupce, 3 řádky) */
+    .grid-2x3 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
 
-        .badge {
-            display: inline-block;
-            background: var(--ms-blue);
-            color: white;
-            padding: 0.15rem 0.5rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
+    @media (max-width: 768px) {
+      .grid-2x3 {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 16px 20px;
+      }
+      nav a {
+        margin-left: 20px;
+        font-size: 0.98rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+    }
 
-        .section-title {
-            margin-top: 0.5rem;
-            margin-bottom: 1rem; 
-            font-size: 1.4rem;
-            color: var(--text-main);
-        }
+    /* Karty (o tón světlejší) */
+    .card {
+      background-color: #222226;
+      border: 1px solid #323238;
+      border-top-width: 3px;
+      border-radius: 8px;
+      padding: 26px 24px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
 
-        /* Maximálně stabilní mřížka */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            width: 100%;
-        }
+    .card:hover {
+      transform: translateY(-3px);
+      background-color: #2a2a30;
+    }
 
-        @media (max-width: 768px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+    /* Barvy horních lišt karet */
+    .border-blue   { border-top-color: #3b82f6; }
+    .border-green  { border-top-color: #22c55e; }
+    .border-red    { border-top-color: #ef4444; }
+    .border-amber  { border-top-color: #f59e0b; }
+    .border-cyan   { border-top-color: #06b6d4; }
+    .border-purple { border-top-color: #a855f7; }
 
-        .card {
-            background: var(--bg-card);
-            padding: 1.25rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-card);
-            box-shadow: 0 4px 6px -1px var(--shadow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
 
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.4rem;
-            color: var(--text-main);
-        }
+    .card .subtitle {
+      font-size: 0.875rem;
+      color: #b4b4bc;
+      margin-bottom: 18px;
+    }
 
-        .card p {
-            font-size: 0.85rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-muted);
-        }
+    .card ul {
+      list-style: none;
+    }
 
-        .card ul {
-            list-style-type: none;
-        }
+    .card ul li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.875rem;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+    }
 
-        .card li {
-            font-size: 0.8rem;
-            margin-bottom: 0.4rem;
-            padding-left: 1.2rem;
-            position: relative;
-            color: var(--text-main);
-        }
+    .card ul li:last-child {
+      margin-bottom: 0;
+    }
 
-        .card li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #8e8e98;
+      font-weight: bold;
+    }
 
-        /* Barevné linky */
-        .card.card-iam { border-top: 4px solid var(--ms-red); }
-        .card.card-iam li::before { color: var(--ms-red); }
-        .card.card-iam:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(242, 80, 34, 0.12); }
-
-        .card.card-mdm { border-top: 4px solid var(--ms-green); }
-        .card.card-mdm li::before { color: var(--ms-green); }
-        .card.card-mdm:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(127, 186, 0, 0.12); }
-
-        .card.card-compliance { border-top: 4px solid var(--ms-blue); }
-        .card.card-compliance li::before { color: var(--ms-blue); }
-        .card.card-compliance:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0, 164, 239, 0.12); }
-
-        .card.card-ma { border-top: 4px solid var(--ms-yellow); }
-        .card.card-ma li::before { color: var(--ms-yellow); }
-        .card.card-ma:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(255, 185, 0, 0.12); }
-
-        footer {
-            background-color: var(--bg-header);
-            color: var(--text-hero-p);
-            text-align: center;
-            padding: 1rem;
-            margin-top: 1.5rem;
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border-card);
-        }
-    </style>
+    /* Patička (Zápatí - o tón světlejší) */
+    footer {
+      background-color: #222226;
+      text-align: center;
+      padding: 32px 20px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      border-top: 1px solid #323238;
+      margin-top: 48px;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">INTEGRAX</div>
-        <nav>
-            <a href="#sluzby">Služby</a>
-            <a href="kontakt.html">Kontakt</a>
-            <!-- Opravený a zvýrazněný odkaz -->
-            <a href="./en/index.html" class="lang-switch">EN</a>
-        </nav>
-    </header>
+  <header>
+    <a href="#" class="logo">INTEGRAX</a>
+    <nav>
+      <a href="#sluzby">Služby</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#en">EN</a>
+    </nav>
+  </header>
 
-    <main>
-        <div class="hero">
-            <span class="badge">Microsoft Solutions Partner</span>
-            <h1>Digitální transformace bezpečně</h1>
-            <p>Pomáháme firmám efektivně implementovat, spravovat a zabezpečit cloudové prostředí na platformě Microsoft</p>
+  <main>
+    <section class="hero">
+      <div class="badge">Technology Solution Partner</div>
+      <h1>Digitální transformace bezpečně</h1>
+      <p>Pomáháme firmám efektivně implementovat, spravovat a zabezpečit cloudové prostředí na platformě Microsoft</p>
+    </section>
+
+    <section id="sluzby">
+      <h2 class="section-title">Naše specializace</h2>
+
+      <div class="grid-2x3">
+        <!-- 1. Karta -->
+        <div class="card border-blue">
+          <h3>Identity &amp; Access Management (IAM)</h3>
+          <p class="subtitle">Bezpečný přístup k vašim firemním datům a správa Microsoft Entra ID.</p>
+          <ul>
+            <li>Nasazení vícefaktorového ověření (MFA)</li>
+            <li>Konstrukce zásad Podmíněného přístupu (Conditional Access)</li>
+            <li>Správa privilegovaných účtů (PIM)</li>
+            <li>Správa aplikací a aplikačních přístupů</li>
+            <li>Správa a zabezpečení Microsoft Entra ID</li>
+          </ul>
         </div>
 
-        <h2 id="sluzby" class="section-title">Naše specializace</h2>
-
-        <div class="services-grid">
-            
-            <div class="card card-iam">
-                <h3>Identity & Access Management (IAM)</h3>
-                <p>Bezpečný přístup k vašim firemním datům a správa Microsoft Entra ID.</p>
-                <ul>
-                    <li>Nasazení vícefaktorového ověření (MFA)</li>
-                    <li>Konstrukce zásad Podmíněného přístupu (Conditional Access)</li>
-                    <li>Správa privilegovaných účtů (PIM)</li>
-                    <li>Správa a zabezpečení Microsoft Entra ID</li>
-                </ul>
-            </div>
-
-            <div class="card card-mdm">
-                <h3>Správa zařízení (MDM)</h3>
-                <p>Kontrola nad firemními notebooky, mobily i tablety v cloudu.</p>
-                <ul>
-                    <li>Konfigurace Microsoft Intune</li>
-                    <li>Automatické nasazení pomocí Windows Autopilot</li>
-                    <li>Zabezpečení firemních aplikací v soukromých mobilech</li>
-                </ul>
-            </div>
-
-            <div class="card card-compliance">
-                <h3>Compliance & Bezpečnost</h3>
-                <p>Ochrana citlivých informací a soulad s legislativou.</p>
-                <ul>
-                    <li>Klasifikace a ochrana dat s Microsoft Purview</li>
-                    <li>Prevence úniku informací (DLP)</li>
-                    <li>Auditování a logování bezpečnostních incidentů</li>
-                </ul>
-            </div>
-
-            <div class="card card-ma">
-                <h3>Mergers & Acquisitions (M&A)</h3>
-                <p>Hladká IT integrace při firemních restrukturalizacích, fúzích a přesunech infrastruktury.</p>
-                <ul>
-                    <li>Migrace a konsolidace mezi tenanty</li>
-                    <li>Návrh a správa hybridních cloudových architektur</li>
-                    <li>Migrace z on-premise do cloudu a zpětné migrace</li>
-                    <li>Propojení identit a infrastruktury mezi tenanty</li>
-                </ul>
-            </div>
-
+        <!-- 2. Karta -->
+        <div class="card border-green">
+          <h3>Správa zařízení (MDM)</h3>
+          <p class="subtitle">Kontrola nad firemními notebooky, mobily i tablety v cloudu.</p>
+          <ul>
+            <li>Konfigurace Microsoft Intune</li>
+            <li>Automatické nasazení pomocí Windows Autopilot</li>
+            <li>Automatické nasazení aplikací a bezpečnostních zásad</li>
+            <li>Zabezpečení firemních aplikací v soukromých mobilech</li>
+          </ul>
         </div>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 INTEGRAX. Všechna práva vyhrazena.</p>
-    </footer>
+        <!-- 3. Karta -->
+        <div class="card border-red">
+          <h3>Compliance &amp; Bezpečnost</h3>
+          <p class="subtitle">Ochrana citlivých informací a soulad s legislativou.</p>
+          <ul>
+            <li>Klasifikace a ochrana dat s Microsoft Purview</li>
+            <li>Prevence úniku informací (DLP)</li>
+            <li>Auditování a logování bezpečnostních incidentů</li>
+          </ul>
+        </div>
+
+        <!-- 4. Karta -->
+        <div class="card border-amber">
+          <h3>Mergers &amp; Acquisitions (M&amp;A)</h3>
+          <p class="subtitle">Hladká IT integrace při firemních restrukturalizacích, fúzích a přesunech infrastruktury.</p>
+          <ul>
+            <li>Migrace a konsolidace mezi tenanty</li>
+            <li>Návrh a správa hybridních cloudových architektur</li>
+            <li>Migrace z on-premise do cloudu a zpětné migrace</li>
+            <li>Propojení identit a infrastruktury mezi tenanty</li>
+          </ul>
+        </div>
+
+        <!-- 5. Karta (Nová - BI) -->
+        <div class="card border-cyan">
+          <h3>Business Intelligence &amp; Data</h3>
+          <p class="subtitle">Přeměna firemních dat v přehledné reporty a podklady pro strategická rozhodování.</p>
+          <ul>
+            <li>Tvorba interaktivních dashboardů v Microsoft Power BI</li>
+            <li>Návrh, správa a optimalizace databází (SQL)</li>
+            <li>Datová vizualizace a konsolidace dat z více zdrojů</li>
+            <li>Automatizace pravidelného reportingu a sdílení metrik</li>
+          </ul>
+        </div>
+
+        <!-- 6. Karta (Nová - AI & Řízení AI) -->
+        <div class="card border-purple">
+          <h3>AI, řízení AI &amp; Automatizace</h3>
+          <p class="subtitle">Bezpečné nasazení, správa umělé inteligence a automatizace firemních procesů.</p>
+          <ul>
+            <li>Analýza firemních procesů a návrh automatizace</li>
+            <li>Řízení AI (AI Governance) a nastavení bezpečnostních politik</li>
+            <li>Nasazení a zabezpečení technologií umělé inteligence</li>
+            <li>Automatizace rutinních úkonů a schvalování</li>
+            <li>Tvorba vlastních firemních AI asistentů</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 INTEGRAX. Všechna práva vyhrazena.
+  </footer>
 
 </body>
 </html>
