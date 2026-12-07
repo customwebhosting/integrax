@@ -1,202 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | INTEGRAX</title>
-    <style>
-        /* Sjednocené definice barev z hlavní strany */
-        :root {
-            --ms-blue: #00a4ef;
-            --ms-green: #7fba00;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-header: #0f172a;
-            --bg-hero: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border-card: #e2e8f0;
-            --shadow: rgba(0, 0, 0, 0.05);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | INTEGRAX</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Tmavý režim podle systému */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-body: #0b0f19;
-                --bg-card: #111827;
-                --text-main: #e2e8f0;
-                --text-muted: #9ca3af;
-                --border-card: #1f2937;
-                --shadow: rgba(0, 0, 0, 0.4);
-            }
-            body, main, .card, .card h3, .card p {
-                color: #e2e8f0 !important;
-            }
-        }
+    body {
+      background-color: #000000;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            line-height: 1.4;
-            color: var(--text-main);
-            background-color: var(--bg-body);
-        }
+    header {
+      background-color: #222226;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid #323238;
+    }
 
-        header {
-            background-color: var(--bg-header);
-            color: #ffffff;
-            padding: 0.75rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            /* Pruh pod hlavičkou byl kompletně odstraněn */
-            border-bottom: none; 
-        }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-decoration: none;
+    }
 
-        header .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #ffffff;
-        }
+    nav a {
+      color: #d4d4d8;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-        nav {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
+    nav a:hover {
+      color: #ffffff;
+    }
 
-        nav a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.2s ease;
-        }
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      flex: 1;
+    }
 
-        nav a:hover {
-            color: var(--ms-blue);
-        }
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 64px;
+    }
 
-        .lang-switch {
-            font-weight: bold;
-            color: #ffffff !important;
-        }
+    .badge {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
 
-        main {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 3rem 1rem;
-            text-align: center;
-        }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
 
-        .page-title {
-            margin-bottom: 0.25rem;
-            font-size: 2rem;
-            color: var(--text-main);
-        }
+    .hero p {
+      color: #a1a1aa;
+      font-size: 1.05rem;
+    }
 
-        .company-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 2.5rem;
-            color: var(--ms-blue);
-        }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
 
-        .card {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-card);
-            box-shadow: 0 4px 6px -1px var(--shadow);
-            text-align: left;
-        }
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 16px 20px;
+      }
+      nav a {
+        margin-left: 20px;
+        font-size: 0.98rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+    }
 
-        .card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--border-card);
-            padding-bottom: 0.5rem;
-            color: var(--ms-blue);
-        }
+    .card {
+      background-color: #222226;
+      border: 1px solid #323238;
+      border-top-width: 3px;
+      border-radius: 8px;
+      padding: 28px 26px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
 
-        .card p {
-            font-size: 0.95rem;
-            margin-bottom: 0.75rem;
-            color: var(--text-main);
-        }
+    .card:hover {
+      transform: translateY(-3px);
+      background-color: #2a2a30;
+    }
 
-        .card p strong {
-            color: var(--text-muted);
-            display: inline-block;
-            width: 110px;
-        }
+    .border-blue  { border-top-color: #3b82f6; }
+    .border-green { border-top-color: #22c55e; }
 
-        .card .email-block {
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px dashed var(--border-card);
-        }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
 
-        /* Antispam ochrana pro e-mail */
-        .safe-email {
-            unicode-bidi: bidi-override;
-            direction: rtl;
-            font-weight: 600;
-        }
+    .info-list {
+      list-style: none;
+    }
 
-        footer {
-            background-color: var(--bg-header);
-            color: var(--text-hero-p);
-            text-align: center;
-            padding: 1rem;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border-card);
-        }
-    </style>
+    .info-list li {
+      font-size: 0.95rem;
+      color: #e4e4e7;
+      margin-bottom: 12px;
+    }
+
+    .info-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      color: #a1a1aa;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .email-text {
+      color: #60a5fa;
+      font-weight: 500;
+    }
+
+    footer {
+      background-color: #222226;
+      text-align: center;
+      padding: 32px 20px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      border-top: 1px solid #323238;
+      margin-top: 48px;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">INTEGRAX</div>
-        <nav>
-            <a href="../en/index.html">← Back to Services</a>
-            <a href="../contact.html" class="lang-switch">CZ</a>
-        </nav>
-    </header>
+  <header>
+    <a href="index-en.html" class="logo">INTEGRAX</a>
+    <nav>
+      <a href="index-en.html">&larr; Back to Services</a>
+      <a href="kontakt.html">CZ</a>
+    </nav>
+  </header>
 
-    <main>
-        <h1 class="page-title">Contact Information</h1>
-       
-        <div class="card">
-            <h3>Billing Details</h3>
-            <p><strong>Company:</strong> INTEGRAX Consulting Services s.r.o.</p>
-            <p><strong>Address:</strong> Na dolinach 1272/41, 140 00 Prague</p>
-            <p><strong>CIN:</strong> 08988391</p>
-            <p><strong>TIN:</strong> CZ08988391</p>
+  <main>
+    <section class="hero">
+      <div class="badge">Technology Solution Partner</div>
+      <h1>Contact Information</h1>
+      <p>Have a question about our services or need advice regarding your IT environment? Get in touch with us.</p>
+    </section>
 
-            <div class="email-block">
-                <h3>Get in Touch</h3>
-                <p><strong>Email:</strong> info (at) integrax.cz</p>
-            </div>
-        </div>
-    </main>
+    <section class="grid-2">
+      <!-- Card 1: Billing Details -->
+      <div class="card border-blue">
+        <h3>Billing Details</h3>
+        <ul class="info-list">
+          <li><span class="info-label">Company:</span> INTEGRAX Consulting Services s.r.o.</li>
+          <li><span class="info-label">Registered Office:</span> Na dolinách 1272/41, 140 00 Prague, Czech Republic</li>
+          <li><span class="info-label">Company ID (IČO):</span> 08988391</li>
+          <li><span class="info-label">VAT ID (DIČ):</span> CZ08988391</li>
+        </ul>
+      </div>
 
-    <footer>
-        <p>&copy; 2026 INTEGRAX. All rights reserved.</p>
-    </footer>
+      <!-- Card 2: Write to Us -->
+      <div class="card border-green">
+        <h3>Get in Touch</h3>
+        <ul class="info-list">
+          <li><span class="info-label">Email:</span> <span class="email-text">info (at) integrax.cz</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 INTEGRAX. All rights reserved.
+  </footer>
 
 </body>
 </html>
